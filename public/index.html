@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XYZ Direct • Chat Interno</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Tela de Entrada -->
+  <div id="login-screen">
+    <div class="insta-logo">XYZ Direct</div>
+    <p>Escolha sua foto e entre no chat</p>
+
+    <!-- Seletor de Foto de Perfil estilo Story -->
+    <label for="input-foto" class="avatar-picker" title="Clique para escolher uma foto">
+      <div class="story-ring picker-ring">
+        <div class="story-avatar picker-avatar" id="preview-foto">
+          <span>📷</span>
+        </div>
+      </div>
+      <small>Adicionar foto de perfil</small>
+    </label>
+    <input type="file" id="input-foto" accept="image/*" hidden />
+
+    <input type="text" id="input-nome" placeholder="Seu nome ou @usuario" maxlength="25" autocomplete="off" />
+    <button id="btn-entrar">Entrar no Direct</button>
+    <div id="erro-login">Por favor, digite seu nome antes de entrar.</div>
+  </div>
+
+  <!-- Interface Principal -->
+  <div id="app-container">
+    <!-- Barra Lateral -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="user-profile-box">
+          <div class="story-ring header-ring">
+            <div class="story-avatar" id="perfil-avatar">?</div>
+          </div>
+          <h2 id="perfil-nome">@usuario</h2>
+        </div>
+        <span class="badge-xyz">XYZ</span>
+      </div>
+
+      <div class="sidebar-scroll">
+        <!-- Chat Geral Único -->
+        <div class="channels-title">CHAT GERAL</div>
+        <ul class="channel-list" id="lista-salas">
+          <li class="channel-item active" data-tipo="canal" data-alvo="Geral">
+            <div class="story-ring"><div class="story-avatar">#</div></div>
+            <div class="channel-info">
+              <h4>Geral</h4>
+              <span>Todos da empresa</span>
+            </div>
+          </li>
+        </ul>
+
+        <!-- Mensagens Privadas -->
+        <div class="channels-title">MENSAGENS PRIVADAS</div>
+        <ul class="channel-list" id="lista-usuarios">
+          <li class="empty-users">Aguardando colegas entrarem...</li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Janela de Mensagens -->
+    <main class="chat-area">
+      <header class="chat-header">
+        <div class="chat-header-info">
+          <div class="story-ring header-ring">
+            <div class="story-avatar" id="header-avatar">#</div>
+          </div>
+          <div>
+            <h3 id="titulo-conversa">#Geral</h3>
+            <span id="subtitulo-conversa"><span class="status-dot"></span>Todos da equipe</span>
+          </div>
+        </div>
+      </header>
+
+      <ul id="mensagens"></ul>
+
+      <div class="chat-input-area">
+        <form id="form-chat">
+          <input type="text" id="mensagem" placeholder="Mensagem..." autocomplete="off" />
+          <button type="submit" id="btn-enviar">Enviar</button>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
